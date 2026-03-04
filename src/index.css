@@ -1,20 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  /* Lofi / kawaii study aesthetic */
-  --color-cream: #faf8f5;
-  --color-paper: #f5f0e8;
-  --color-ink: #2c2419;
-  --color-ink-muted: #5c5348;
-  --color-coral: #e8a598;
-  --color-sage: #9cb5a8;
-  --color-blossom: #e8c4c4;
-  --color-wood: #c4a77d;
+  /* Asian study / lofi kawaii / Monkeytype-inspired */
+  --color-cream: #f8f5f0;
+  --color-paper: #f0ebe3;
+  --color-ink: #2a2520;
+  --color-ink-muted: #6b6360;
+  --color-coral: #d4a099;
+  --color-sage: #8fa89a;
+  --color-blossom: #e8d4d4;
+  --color-wood: #b89b7a;
+  --color-accent: #c9a0a0;
   --font-sans: "DM Sans", "Noto Sans", system-ui, sans-serif;
-  --radius-soft: 12px;
+  --font-display: "Noto Serif", Georgia, serif;
+  --radius-soft: 10px;
   --radius-pill: 9999px;
-  --shadow-soft: 0 2px 12px rgba(44, 36, 25, 0.06);
-  --shadow-card: 0 4px 20px rgba(44, 36, 25, 0.08);
+  --shadow-soft: 0 1px 8px rgba(42, 37, 32, 0.06);
+  --shadow-card: 0 2px 16px rgba(42, 37, 32, 0.08);
+  --shadow-focus: 0 0 0 2px var(--color-cream), 0 0 0 4px var(--color-coral);
 }
 
 @layer base {
@@ -25,7 +28,17 @@
     @apply antialiased;
     background-color: var(--color-cream);
     color: var(--color-ink);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
   }
+  /* Monkeytype-style focus: clear and minimal */
+  *:focus-visible {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
 }
 
 @keyframes fade-in {

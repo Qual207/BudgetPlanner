@@ -11,9 +11,13 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen bg-[var(--color-cream)] flex flex-col">
-      <header className="border-b border-[var(--color-blossom)]/40 bg-[var(--color-paper)]/80 backdrop-blur-sm sticky top-0 z-10">
+      <header className="border-b border-[var(--color-wood)]/20 bg-[var(--color-paper)]/95 backdrop-blur-sm sticky top-0 z-10 shadow-[var(--shadow-soft)]">
         <div className="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-          <nav className="flex flex-wrap items-center gap-1">
+          <div className="flex items-center gap-4">
+            <NavLink to="/" end className="font-display font-semibold text-[var(--color-ink)] text-lg tracking-tight hover:opacity-80 transition-opacity">
+              Budget
+            </NavLink>
+            <nav className="flex flex-wrap items-center gap-0.5">
             <NavLink to="/" end className={navLinkClass}>
               Dashboard
             </NavLink>
@@ -23,10 +27,14 @@ export default function Layout() {
             <NavLink to="/categories" className={navLinkClass}>
               Categories
             </NavLink>
+            <NavLink to="/calendar" className={navLinkClass}>
+              Calendar
+            </NavLink>
             <NavLink to="/settings" className={navLinkClass}>
               Settings
             </NavLink>
-          </nav>
+            </nav>
+          </div>
           <div className="flex items-center gap-3">
             <span className="text-sm text-[var(--color-ink-muted)] truncate max-w-[140px]" title={user?.email ?? ''}>
               {user?.email}

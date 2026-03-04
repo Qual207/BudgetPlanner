@@ -32,6 +32,59 @@ export function useExpensesForMonth(month: number, year: number) {
   })
 }
 
+export function useExpensesByCategory(categoryId: string | null) {
+  return useQuery({
+    queryKey: ['expenses', 'category', categoryId],
+    queryFn: async (): Promise<ExpenseWithCategory[]> => {
+      if (!categoryId) return []
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) return []
+      const { data, error } = await supabase
+        .from('expenses')
+        .select(`
+          *,
+          categories (*)
+        `)
+        .eq('user_id', user.id)
+        .eq('category_id', categoryId)
+        .order('date', { ascending: false })
+      if (error) throw error
+      return (data ?? []) as ExpenseWithCategory[]
+    },
+    enabled: !!categoryId,
+  })
+}
+
+function getYearBounds(year: number) {
+  return {
+    start: `${year}-01-01`,
+    end: `${year}-12-31`,
+  }
+}
+
+export function useExpensesForYear(year: number) {
+  const { start, end } = getYearBounds(year)
+  return useQuery({
+    queryKey: ['expenses', 'year', year],
+    queryFn: async (): Promise<ExpenseWithCategory[]> => {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) return []
+      const { data, error } = await supabase
+        .from('expenses')
+        .select(`
+          *,
+          categories (*)
+        `)
+        .eq('user_id', user.id)
+        .gte('date', start)
+        .lte('date', end)
+        .order('date', { ascending: false })
+      if (error) throw error
+      return (data ?? []) as ExpenseWithCategory[]
+    },
+  })
+}
+
 export function useExpenseMutations() {
   const qc = useQueryClient()
 

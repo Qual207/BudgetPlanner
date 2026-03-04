@@ -9,7 +9,7 @@ export default function Expenses() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-medium text-[var(--color-ink)]">Expenses</h1>
+      <h1 className="font-display text-xl font-semibold text-[var(--color-ink)]">Expenses</h1>
       <MonthYearPicker month={month} year={year} onMonthChange={setMonth} onYearChange={setYear} />
       <ExpenseList month={month} year={year} />
     </div>
