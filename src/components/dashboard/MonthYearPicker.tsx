@@ -19,7 +19,7 @@ export default function MonthYearPicker({ month, year, onMonthChange, onYearChan
       <select
         value={month}
         onChange={(e) => onMonthChange(Number(e.target.value))}
-        className="px-3 py-2 rounded-[var(--radius-soft)] border border-[var(--color-blossom)]/60 bg-[var(--color-paper)] text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/50"
+        className="px-3 py-2 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]/40 smooth"
       >
         {MONTHS.map((m, i) => (
           <option key={m} value={i + 1}>{m}</option>
@@ -28,7 +28,7 @@ export default function MonthYearPicker({ month, year, onMonthChange, onYearChan
       <select
         value={year}
         onChange={(e) => onYearChange(Number(e.target.value))}
-        className="px-3 py-2 rounded-[var(--radius-soft)] border border-[var(--color-blossom)]/60 bg-[var(--color-paper)] text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/50"
+        className="px-3 py-2 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]/40 smooth"
       >
         {YEARS.map((y) => (
           <option key={y} value={y}>{y}</option>

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useCategoryMutations } from '../../hooks/useCategories'
 import type { Category } from '../../lib/types'
 
-const PRESET_COLORS = ['#e8a598', '#9cb5a8', '#e8c4c4', '#c4a77d', '#a598b5', '#98b5a8']
+const PRESET_COLORS = ['#e8b4bc', '#a8c5e0', '#c4b8dc', '#d4a5b0', '#b5c9e0', '#d4c4e0']
 
 interface CategoryFormProps {
   category?: Category
@@ -28,21 +28,21 @@ export default function CategoryForm({ category, onClose, onSaved }: CategoryFor
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-[var(--radius-soft)] bg-[var(--color-paper)] p-4 shadow-[var(--shadow-soft)] space-y-3">
+    <form onSubmit={handleSubmit} className="rounded-[var(--radius-soft)] bg-[var(--color-surface)] border border-[var(--color-border)] p-4 shadow-[var(--shadow-soft)] space-y-3 backdrop-blur-sm">
       <input
         type="text"
         value={name}
         onChange={(e) => setName(e.target.value)}
         placeholder="Category name (e.g. Food, School)"
         required
-        className="w-full px-3 py-2 rounded-[var(--radius-soft)] border border-[var(--color-blossom)]/60 bg-white text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/50"
+        className="w-full px-3 py-2 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/90 text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]/40 smooth"
       />
       <input
         type="text"
         value={icon}
         onChange={(e) => setIcon(e.target.value)}
         placeholder="Emoji or icon (optional)"
-        className="w-full px-3 py-2 rounded-[var(--radius-soft)] border border-[var(--color-blossom)]/60 bg-white text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/50"
+        className="w-full px-3 py-2 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/90 text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]/40 smooth"
       />
       <div className="flex flex-wrap gap-2">
         {PRESET_COLORS.map((c) => (
@@ -50,7 +50,7 @@ export default function CategoryForm({ category, onClose, onSaved }: CategoryFor
             key={c}
             type="button"
             onClick={() => setColor(c)}
-            className={`w-8 h-8 rounded-full border-2 transition-transform hover:scale-110 ${color === c ? 'border-[var(--color-ink)]' : 'border-transparent'}`}
+            className={`w-8 h-8 rounded-full border-2 smooth ${color === c ? 'border-[var(--color-ink)] scale-110' : 'border-transparent hover:scale-105'}`}
             style={{ backgroundColor: c }}
           />
         ))}
@@ -58,14 +58,14 @@ export default function CategoryForm({ category, onClose, onSaved }: CategoryFor
       <div className="flex gap-2">
         <button
           type="submit"
-          className="px-4 py-2 rounded-[var(--radius-soft)] bg-[var(--color-sage)] hover:bg-[var(--color-sage)]/90 text-[var(--color-ink)] font-medium transition-colors"
+          className="px-4 py-2 rounded-[var(--radius-sm)] bg-[var(--color-blue-soft)] hover:bg-[var(--color-blue)]/60 text-[var(--color-ink)] font-medium smooth"
         >
           {category ? 'Update' : 'Add'}
         </button>
         <button
           type="button"
           onClick={onClose}
-          className="px-4 py-2 rounded-[var(--radius-soft)] bg-[var(--color-paper)] border border-[var(--color-blossom)]/60 text-[var(--color-ink-muted)] hover:bg-[var(--color-blossom)]/20 transition-colors"
+          className="px-4 py-2 rounded-[var(--radius-sm)] bg-transparent border border-[var(--color-border)] text-[var(--color-ink-muted)] hover:bg-[var(--color-pink-soft)]/30 smooth"
         >
           Cancel
         </button>

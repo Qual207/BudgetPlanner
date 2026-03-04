@@ -37,14 +37,14 @@ export default function ExpenseForm({ expense, defaultDate, onClose, onSaved }: 
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-[var(--radius-soft)] bg-[var(--color-paper)] p-4 shadow-[var(--shadow-soft)] space-y-3">
+    <form onSubmit={handleSubmit} className="rounded-[var(--radius-soft)] bg-[var(--color-surface)] border border-[var(--color-border)] p-4 shadow-[var(--shadow-soft)] space-y-3 backdrop-blur-sm animate-slide-up">
       <input
         type="text"
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         placeholder="What was the purchase?"
         required
-        className="w-full px-3 py-2 rounded-[var(--radius-soft)] border border-[var(--color-blossom)]/60 bg-white text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/50"
+        className="w-full px-3 py-2 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/90 text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]/40 smooth"
       />
       <div className="flex flex-wrap gap-3">
         <input
@@ -55,20 +55,20 @@ export default function ExpenseForm({ expense, defaultDate, onClose, onSaved }: 
           onChange={(e) => setAmount(e.target.value)}
           placeholder="Amount"
           required
-          className="flex-1 min-w-[80px] px-3 py-2 rounded-[var(--radius-soft)] border border-[var(--color-blossom)]/60 bg-white text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/50"
+          className="flex-1 min-w-[80px] px-3 py-2 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/90 text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]/40 smooth"
         />
         <input
           type="date"
           value={date}
           onChange={(e) => setDate(e.target.value)}
-          className="px-3 py-2 rounded-[var(--radius-soft)] border border-[var(--color-blossom)]/60 bg-white text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/50"
+          className="px-3 py-2 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/90 text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]/40 smooth"
         />
         <select
           value={categoryId}
           onChange={(e) => setCategoryId(e.target.value)}
           required
           disabled={!categories?.length}
-          className="px-3 py-2 rounded-[var(--radius-soft)] border border-[var(--color-blossom)]/60 bg-white text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/50 disabled:opacity-60"
+          className="px-3 py-2 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/90 text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]/40 disabled:opacity-60 smooth"
         >
           <option value="">
             {categories?.length ? 'Category' : 'Add a category first'}
@@ -81,14 +81,14 @@ export default function ExpenseForm({ expense, defaultDate, onClose, onSaved }: 
       <div className="flex gap-2">
         <button
           type="submit"
-          className="px-4 py-2 rounded-[var(--radius-soft)] bg-[var(--color-sage)] hover:bg-[var(--color-sage)]/90 text-[var(--color-ink)] font-medium transition-colors"
+          className="px-4 py-2 rounded-[var(--radius-sm)] bg-[var(--color-blue-soft)] hover:bg-[var(--color-blue)]/60 text-[var(--color-ink)] font-medium smooth"
         >
           {expense ? 'Update' : 'Add'}
         </button>
         <button
           type="button"
           onClick={onClose}
-          className="px-4 py-2 rounded-[var(--radius-soft)] bg-[var(--color-paper)] border border-[var(--color-blossom)]/60 text-[var(--color-ink-muted)] hover:bg-[var(--color-blossom)]/20 transition-colors"
+          className="px-4 py-2 rounded-[var(--radius-sm)] bg-transparent border border-[var(--color-border)] text-[var(--color-ink-muted)] hover:bg-[var(--color-pink-soft)]/30 smooth"
         >
           Cancel
         </button>

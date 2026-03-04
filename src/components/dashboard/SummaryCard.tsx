@@ -21,24 +21,24 @@ export default function SummaryCard({ month, year }: SummaryCardProps) {
 
   if (isLoading) {
     return (
-      <div className="rounded-[var(--radius-soft)] bg-[var(--color-paper)] p-5 shadow-[var(--shadow-card)] animate-pulse">
-        <div className="h-6 w-24 bg-[var(--color-blossom)]/30 rounded mb-4" />
-        <div className="h-8 w-32 bg-[var(--color-blossom)]/30 rounded" />
+      <div className="rounded-[var(--radius-soft)] bg-[var(--color-surface)] border border-[var(--color-border)] p-5 shadow-[var(--shadow-soft)] animate-pulse backdrop-blur-sm">
+        <div className="h-6 w-24 bg-[var(--color-pink-soft)]/50 rounded-[var(--radius-sm)] mb-4" />
+        <div className="h-8 w-32 bg-[var(--color-pink-soft)]/50 rounded-[var(--radius-sm)]" />
       </div>
     )
   }
 
   return (
-    <div className="rounded-[var(--radius-soft)] bg-[var(--color-paper)] p-5 shadow-[var(--shadow-card)]">
+    <div className="rounded-[var(--radius-soft)] bg-[var(--color-surface)] border border-[var(--color-border)] p-5 shadow-[var(--shadow-soft)] backdrop-blur-sm smooth">
       <h2 className="text-sm font-medium text-[var(--color-ink-muted)] mb-1">Total spent</h2>
-      <p className="text-2xl font-medium text-[var(--color-ink)]">${total.toFixed(2)}</p>
+      <p className="text-2xl font-semibold text-[var(--color-ink)]">${total.toFixed(2)}</p>
       {Object.keys(byCategory).length > 0 && (
-        <ul className="mt-4 space-y-2">
+        <ul className="mt-4 space-y-2.5">
           {Object.entries(byCategory).map(([id, { name, sum, color }]) => (
-            <li key={id} className="flex items-center justify-between text-sm">
+            <li key={id} className="flex items-center justify-between text-sm smooth">
               <span
-                className="w-2 h-2 rounded-full shrink-0 mr-2"
-                style={{ backgroundColor: color ?? 'var(--color-wood)' }}
+                className="w-2 h-2 rounded-full shrink-0 mr-2.5"
+                style={{ backgroundColor: color ?? 'var(--color-lavender)' }}
               />
               <span className="text-[var(--color-ink-muted)]">{name}</span>
               <span className="font-medium text-[var(--color-ink)]">${sum.toFixed(2)}</span>

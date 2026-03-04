@@ -24,14 +24,14 @@ export default function YearOverview({ year }: YearOverviewProps) {
 
   if (isLoading) {
     return (
-      <div className="rounded-[var(--radius-soft)] border border-[var(--color-wood)]/20 bg-[var(--color-paper)] p-5 shadow-[var(--shadow-card)] animate-pulse">
-        <div className="h-5 w-28 rounded bg-[var(--color-blossom)]/30 mb-4" />
+      <div className="rounded-[var(--radius-soft)] bg-[var(--color-surface)] border border-[var(--color-border)] p-5 shadow-[var(--shadow-soft)] animate-pulse backdrop-blur-sm">
+        <div className="h-5 w-28 rounded-[var(--radius-sm)] bg-[var(--color-blue-soft)]/50 mb-4" />
         <div className="flex gap-1 items-end h-24">
           {Array.from({ length: 12 }).map((_, i) => (
             <div
               key={i}
-              className="flex-1 rounded-t bg-[var(--color-blossom)]/20"
-              style={{ height: `${20 + Math.random() * 60}%` }}
+              className="flex-1 rounded-t bg-[var(--color-blue-soft)]/40"
+              style={{ height: `${20 + (i % 5) * 12}%` }}
             />
           ))}
         </div>
@@ -42,7 +42,7 @@ export default function YearOverview({ year }: YearOverviewProps) {
   const yearTotal = Object.values(byMonth).reduce((a, b) => a + b, 0)
 
   return (
-    <div className="rounded-[var(--radius-soft)] border border-[var(--color-wood)]/20 bg-[var(--color-paper)] p-5 shadow-[var(--shadow-card)]">
+    <div className="rounded-[var(--radius-soft)] bg-[var(--color-surface)] border border-[var(--color-border)] p-5 shadow-[var(--shadow-soft)] backdrop-blur-sm smooth">
       <h2 className="text-sm font-medium text-[var(--color-ink-muted)] mb-1">Spending by month</h2>
       <p className="text-lg font-semibold text-[var(--color-ink)] mb-4">{year} · ${yearTotal.toFixed(2)} total</p>
       <div className="flex gap-1 items-end h-20">
@@ -57,7 +57,7 @@ export default function YearOverview({ year }: YearOverviewProps) {
             </span>
             <div className="w-full flex-1 min-h-[4px] flex flex-col justify-end">
               <div
-                className="w-full rounded-t bg-[var(--color-sage)]/70 hover:bg-[var(--color-sage)] transition-colors"
+                className="w-full rounded-t bg-[var(--color-blue)]/70 hover:bg-[var(--color-blue)] smooth"
                 style={{ height: `${Math.max(4, (byMonth[m] / maxAmount) * 100)}%` }}
               />
             </div>

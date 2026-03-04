@@ -22,7 +22,7 @@ export default function CategoryCard({ category, onEdit, editingId }: CategoryCa
 
   if (isEditing) {
     return (
-      <li className="rounded-[var(--radius-soft)] border border-[var(--color-blossom)]/50 bg-[var(--color-paper)] shadow-[var(--shadow-card)] overflow-hidden">
+      <li className="rounded-[var(--radius-soft)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-soft)] overflow-hidden backdrop-blur-sm">
         <CategoryForm
           category={category}
           onClose={() => onEdit('')}
@@ -33,16 +33,16 @@ export default function CategoryCard({ category, onEdit, editingId }: CategoryCa
   }
 
   return (
-    <li className="rounded-[var(--radius-soft)] border border-[var(--color-wood)]/20 bg-[var(--color-paper)] shadow-[var(--shadow-soft)] overflow-hidden transition-shadow hover:shadow-[var(--shadow-card)]">
+    <li className="rounded-[var(--radius-soft)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-soft)] overflow-hidden backdrop-blur-sm smooth hover:shadow-[var(--shadow-card)]">
       <button
         type="button"
         onClick={() => setExpanded(!expanded)}
-        className="w-full flex items-center justify-between px-4 py-3 text-left"
+        className="w-full flex items-center justify-between px-4 py-3 text-left smooth"
       >
         <div className="flex items-center gap-3 min-w-0">
           <span
             className="w-3 h-3 rounded-full shrink-0"
-            style={{ backgroundColor: category.color ?? 'var(--color-wood)' }}
+            style={{ backgroundColor: category.color ?? 'var(--color-lavender)' }}
           />
           <span className="font-medium text-[var(--color-ink)] truncate">
             {category.icon ? `${category.icon} ` : ''}{category.name}
@@ -61,20 +61,20 @@ export default function CategoryCard({ category, onEdit, editingId }: CategoryCa
             <button
               type="button"
               onClick={(e) => { e.stopPropagation(); onEdit(category.id) }}
-              className="hover:text-[var(--color-ink)] hover:bg-[var(--color-blossom)]/20 rounded px-1"
+              className="hover:text-[var(--color-ink)] hover:bg-[var(--color-pink-soft)]/50 rounded px-1 smooth"
             >
               Edit
             </button>
             <button
               type="button"
               onClick={(e) => { e.stopPropagation(); deleteCategory.mutate(category.id) }}
-              className="hover:text-[var(--color-coral)] hover:underline rounded px-1"
+              className="hover:text-[var(--color-pink)] hover:underline rounded px-1 smooth"
             >
               Delete
             </button>
           </span>
           <span
-            className={`inline-block transition-transform text-[var(--color-ink-muted)] ${expanded ? 'rotate-180' : ''}`}
+            className={`inline-block text-[var(--color-ink-muted)] smooth ${expanded ? 'rotate-180' : ''}`}
             aria-hidden
           >
             ▼
@@ -82,11 +82,11 @@ export default function CategoryCard({ category, onEdit, editingId }: CategoryCa
         </div>
       </button>
       {expanded && (
-        <div className="border-t border-[var(--color-blossom)]/30 bg-[var(--color-cream)]/50 px-4 py-3 animate-fade-in">
+        <div className="border-t border-[var(--color-border)] bg-[var(--color-bg-start)]/40 px-4 py-3 animate-slide-up">
           {isLoading ? (
             <div className="space-y-2">
               {[1, 2].map((i) => (
-                <div key={i} className="h-12 rounded bg-[var(--color-paper)] animate-pulse" />
+                <div key={i} className="h-12 rounded-[var(--radius-sm)] bg-[var(--color-surface)] animate-pulse" />
               ))}
             </div>
           ) : !expenses?.length ? (

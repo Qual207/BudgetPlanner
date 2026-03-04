@@ -57,11 +57,11 @@ export default function CalendarGrid({ month, year, selectedDate, onSelectDate }
 
   if (isLoading) {
     return (
-      <div className="rounded-[var(--radius-soft)] bg-[var(--color-paper)] p-6 shadow-[var(--shadow-card)] animate-pulse">
-        <div className="h-6 w-32 mb-4 rounded bg-[var(--color-blossom)]/30" />
+      <div className="rounded-[var(--radius-soft)] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 shadow-[var(--shadow-soft)] animate-pulse backdrop-blur-sm">
+        <div className="h-6 w-32 mb-4 rounded-[var(--radius-sm)] bg-[var(--color-pink-soft)]/40" />
         <div className="grid grid-cols-7 gap-1">
           {Array.from({ length: 35 }).map((_, i) => (
-            <div key={i} className="aspect-square rounded bg-[var(--color-blossom)]/20" />
+            <div key={i} className="aspect-square rounded-[var(--radius-sm)] bg-[var(--color-blue-soft)]/30" />
           ))}
         </div>
       </div>
@@ -69,8 +69,8 @@ export default function CalendarGrid({ month, year, selectedDate, onSelectDate }
   }
 
   return (
-    <div className="rounded-[var(--radius-soft)] border border-[var(--color-wood)]/20 bg-[var(--color-paper)] shadow-[var(--shadow-card)] overflow-hidden">
-      <div className="grid grid-cols-7 border-b border-[var(--color-blossom)]/30 bg-[var(--color-cream)]/80">
+    <div className="rounded-[var(--radius-soft)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-soft)] overflow-hidden backdrop-blur-sm">
+      <div className="grid grid-cols-7 border-b border-[var(--color-border)] bg-[var(--color-bg-start)]/50">
         {WEEKDAYS.map((d) => (
           <div
             key={d}
@@ -80,7 +80,7 @@ export default function CalendarGrid({ month, year, selectedDate, onSelectDate }
           </div>
         ))}
       </div>
-      <div className="grid grid-cols-7 gap-px bg-[var(--color-blossom)]/20 p-1">
+      <div className="grid grid-cols-7 gap-px bg-[var(--color-border)]/30 p-1">
         {days.map(({ date, day, isCurrentMonth }) => {
           const info = byDate[date]
           const isSelected = selectedDate === date
@@ -90,14 +90,14 @@ export default function CalendarGrid({ month, year, selectedDate, onSelectDate }
               type="button"
               onClick={() => onSelectDate(date)}
               className={`
-                aspect-square min-h-[3rem] flex flex-col items-center justify-center rounded-md text-sm transition-colors
-                ${!isCurrentMonth ? 'text-[var(--color-ink-muted)]/50 bg-[var(--color-cream)]/50' : 'bg-[var(--color-paper)] text-[var(--color-ink)] hover:bg-[var(--color-blossom)]/20'}
-                ${isSelected ? 'ring-2 ring-[var(--color-coral)] ring-inset' : ''}
+                aspect-square min-h-[3rem] flex flex-col items-center justify-center rounded-[var(--radius-sm)] text-sm smooth
+                ${!isCurrentMonth ? 'text-[var(--color-ink-muted)]/50 bg-[var(--color-bg-end)]/30' : 'bg-[var(--color-surface-solid)]/80 text-[var(--color-ink)] hover:bg-[var(--color-pink-soft)]/40'}
+                ${isSelected ? 'ring-2 ring-[var(--color-pink)] ring-inset' : ''}
               `}
             >
               <span className="font-medium">{day}</span>
               {info && info.count > 0 && (
-                <span className="text-xs text-[var(--color-sage)] font-medium">
+                <span className="text-xs text-[var(--color-blue)] font-medium">
                   ${info.total.toFixed(0)}
                 </span>
               )}

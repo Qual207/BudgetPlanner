@@ -11,11 +11,11 @@ export default function ExpenseItem({ expense, onEdit }: ExpenseItemProps) {
   const category = expense.categories
 
   return (
-    <div className="flex items-center justify-between rounded-[var(--radius-soft)] bg-[var(--color-paper)] px-4 py-3 shadow-[var(--shadow-soft)] group">
+    <div className="flex items-center justify-between rounded-[var(--radius-soft)] bg-[var(--color-surface)] border border-[var(--color-border)] px-4 py-3 shadow-[var(--shadow-soft)] backdrop-blur-sm group smooth">
       <div className="flex items-center gap-3 min-w-0">
         <span
           className="w-2 h-2 rounded-full shrink-0"
-          style={{ backgroundColor: category?.color ?? 'var(--color-wood)' }}
+          style={{ backgroundColor: category?.color ?? 'var(--color-lavender)' }}
         />
         <div className="min-w-0">
           <p className="font-medium text-[var(--color-ink)] truncate">{expense.description}</p>
@@ -29,14 +29,14 @@ export default function ExpenseItem({ expense, onEdit }: ExpenseItemProps) {
         <button
           type="button"
           onClick={onEdit}
-          className="opacity-0 group-hover:opacity-100 px-2 py-1 text-sm text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-opacity"
+          className="opacity-0 group-hover:opacity-100 px-2 py-1 text-sm text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] smooth"
         >
           Edit
         </button>
         <button
           type="button"
           onClick={() => deleteExpense.mutate(expense.id)}
-          className="opacity-0 group-hover:opacity-100 px-2 py-1 text-sm text-[var(--color-coral)] hover:underline transition-opacity"
+          className="opacity-0 group-hover:opacity-100 px-2 py-1 text-sm text-[var(--color-pink)] hover:underline smooth"
         >
           Delete
         </button>

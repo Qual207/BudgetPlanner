@@ -27,7 +27,7 @@ export default function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <div className="rounded-[var(--radius-soft)] bg-[var(--color-coral)]/20 text-[var(--color-ink)] px-3 py-2 text-sm">
+        <div className="rounded-[var(--radius-sm)] bg-[var(--color-pink-soft)]/60 text-[var(--color-ink)] px-3 py-2 text-sm">
           {error}
         </div>
       )}
@@ -41,7 +41,7 @@ export default function LoginForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
-          className="w-full px-3 py-2 rounded-[var(--radius-soft)] border border-[var(--color-blossom)]/60 bg-white text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/50"
+          className="w-full px-3 py-2.5 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/90 text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]/40 smooth"
           placeholder="you@example.com"
         />
       </div>
@@ -55,13 +55,13 @@ export default function LoginForm() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
-          className="w-full px-3 py-2 rounded-[var(--radius-soft)] border border-[var(--color-blossom)]/60 bg-white text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-coral)]/50"
+          className="w-full px-3 py-2.5 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/90 text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]/40 smooth"
         />
       </div>
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-2.5 rounded-[var(--radius-soft)] bg-[var(--color-coral)] hover:bg-[var(--color-coral)]/90 text-[var(--color-ink)] font-medium transition-colors disabled:opacity-60"
+        className="w-full py-2.5 rounded-[var(--radius-sm)] bg-[var(--color-pink-soft)] hover:bg-[var(--color-pink)]/70 text-[var(--color-ink)] font-medium smooth disabled:opacity-60"
       >
         {loading ? 'Signing in...' : 'Log in'}
       </button>

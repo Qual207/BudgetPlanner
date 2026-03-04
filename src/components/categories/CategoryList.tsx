@@ -23,7 +23,7 @@ export default function CategoryList() {
       <button
         type="button"
         onClick={() => setAdding(true)}
-        className="px-4 py-2 rounded-[var(--radius-soft)] bg-[var(--color-sage)]/80 hover:bg-[var(--color-sage)] text-[var(--color-ink)] font-medium transition-colors"
+        className="px-4 py-2 rounded-[var(--radius-sm)] bg-[var(--color-blue-soft)] hover:bg-[var(--color-blue)]/60 text-[var(--color-ink)] font-medium smooth"
       >
         Add category
       </button>
@@ -36,7 +36,7 @@ export default function CategoryList() {
       )}
 
       {!categories?.length && !adding ? (
-        <div className="rounded-[var(--radius-soft)] bg-[var(--color-paper)] p-8 text-center text-[var(--color-ink-muted)] shadow-[var(--shadow-soft)]">
+        <div className="rounded-[var(--radius-soft)] bg-[var(--color-surface)] border border-[var(--color-border)] p-8 text-center text-[var(--color-ink-muted)] shadow-[var(--shadow-soft)] backdrop-blur-sm">
           No categories yet. Add one to start tracking expenses.
         </div>
       ) : (

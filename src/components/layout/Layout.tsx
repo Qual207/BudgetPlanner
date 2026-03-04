@@ -5,34 +5,36 @@ export default function Layout() {
   const { user, signOut } = useAuth()
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `px-4 py-2 rounded-[var(--radius-soft)] transition-colors ${
-      isActive ? 'bg-[var(--color-coral)]/20 text-[var(--color-ink)]' : 'text-[var(--color-ink-muted)] hover:bg-[var(--color-paper)]'
+    `px-3.5 py-2 rounded-[var(--radius-sm)] smooth ${
+      isActive
+        ? 'bg-[var(--color-pink-soft)] text-[var(--color-ink)] font-medium'
+        : 'text-[var(--color-ink-muted)] hover:bg-[var(--color-blue-soft)]/50 hover:text-[var(--color-ink)]'
     }`
 
   return (
-    <div className="min-h-screen bg-[var(--color-cream)] flex flex-col">
-      <header className="border-b border-[var(--color-wood)]/20 bg-[var(--color-paper)]/95 backdrop-blur-sm sticky top-0 z-10 shadow-[var(--shadow-soft)]">
-        <div className="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-4">
-            <NavLink to="/" end className="font-display font-semibold text-[var(--color-ink)] text-lg tracking-tight hover:opacity-80 transition-opacity">
+    <div className="min-h-screen flex flex-col">
+      <header className="border-b border-[var(--color-border)] bg-[var(--color-surface)] backdrop-blur-xl sticky top-0 z-10 smooth">
+        <div className="max-w-4xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-5">
+            <NavLink to="/" end className="font-display font-semibold text-[var(--color-ink)] text-xl tracking-tight hover:opacity-80 smooth">
               Budget
             </NavLink>
             <nav className="flex flex-wrap items-center gap-0.5">
-            <NavLink to="/" end className={navLinkClass}>
-              Dashboard
-            </NavLink>
-            <NavLink to="/expenses" className={navLinkClass}>
-              Expenses
-            </NavLink>
-            <NavLink to="/categories" className={navLinkClass}>
-              Categories
-            </NavLink>
-            <NavLink to="/calendar" className={navLinkClass}>
-              Calendar
-            </NavLink>
-            <NavLink to="/settings" className={navLinkClass}>
-              Settings
-            </NavLink>
+              <NavLink to="/" end className={navLinkClass}>
+                Dashboard
+              </NavLink>
+              <NavLink to="/expenses" className={navLinkClass}>
+                Expenses
+              </NavLink>
+              <NavLink to="/categories" className={navLinkClass}>
+                Categories
+              </NavLink>
+              <NavLink to="/calendar" className={navLinkClass}>
+                Calendar
+              </NavLink>
+              <NavLink to="/settings" className={navLinkClass}>
+                Settings
+              </NavLink>
             </nav>
           </div>
           <div className="flex items-center gap-3">
@@ -42,14 +44,14 @@ export default function Layout() {
             <button
               type="button"
               onClick={() => signOut()}
-              className="px-3 py-1.5 text-sm rounded-[var(--radius-soft)] bg-[var(--color-coral)]/30 hover:bg-[var(--color-coral)]/50 text-[var(--color-ink)] transition-colors"
+              className="px-3.5 py-2 text-sm rounded-[var(--radius-sm)] bg-[var(--color-pink-soft)] hover:bg-[var(--color-pink)]/40 text-[var(--color-ink)] smooth"
             >
               Log out
             </button>
           </div>
         </div>
       </header>
-      <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
+      <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-8">
         <Outlet />
       </main>
     </div>

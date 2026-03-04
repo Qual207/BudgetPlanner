@@ -29,7 +29,7 @@ export default function Calendar() {
         onSelectDate={(date) => setSelectedDate((prev) => (prev === date ? null : date))}
       />
       {selectedDate && (
-        <div className="rounded-[var(--radius-soft)] border border-[var(--color-wood)]/20 bg-[var(--color-paper)] p-4 shadow-[var(--shadow-card)] animate-fade-in">
+        <div className="rounded-[var(--radius-soft)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-soft)] backdrop-blur-sm animate-slide-up">
           <h2 className="text-sm font-medium text-[var(--color-ink-muted)] mb-2">
             {new Date(selectedDate + 'T12:00:00').toLocaleDateString('en-US', {
               weekday: 'long',
