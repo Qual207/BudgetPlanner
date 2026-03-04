@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  /* Lofi / kawaii study aesthetic */
+  --color-cream: #faf8f5;
+  --color-paper: #f5f0e8;
+  --color-ink: #2c2419;
+  --color-ink-muted: #5c5348;
+  --color-coral: #e8a598;
+  --color-sage: #9cb5a8;
+  --color-blossom: #e8c4c4;
+  --color-wood: #c4a77d;
+  --font-sans: "DM Sans", "Noto Sans", system-ui, sans-serif;
+  --radius-soft: 12px;
+  --radius-pill: 9999px;
+  --shadow-soft: 0 2px 12px rgba(44, 36, 25, 0.06);
+  --shadow-card: 0 4px 20px rgba(44, 36, 25, 0.08);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+  body {
+    @apply antialiased;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out;
+}
