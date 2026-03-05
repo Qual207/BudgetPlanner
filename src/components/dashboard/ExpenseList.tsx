@@ -39,7 +39,7 @@ export default function ExpenseList({ month, year }: ExpenseListProps) {
       {showAdd && (
         <div className="animate-slide-up">
           <ExpenseForm
-            defaultDate={`${year}-${String(month).padStart(2, '0')}-01`}
+            defaultDate={new Date().toISOString().slice(0, 10)}
             onClose={() => setShowAdd(false)}
             onSaved={() => setShowAdd(false)}
           />

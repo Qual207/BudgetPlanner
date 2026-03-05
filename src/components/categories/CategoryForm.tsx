@@ -2,7 +2,11 @@ import { useState } from 'react'
 import { useCategoryMutations } from '../../hooks/useCategories'
 import type { Category } from '../../lib/types'
 
-const PRESET_COLORS = ['#e8b4bc', '#a8c5e0', '#c4b8dc', '#d4a5b0', '#b5c9e0', '#d4c4e0']
+const PRESET_COLORS = [
+  '#e8b4bc', '#a8c5e0', '#c4b8dc', '#d4a5b0', '#b5c9e0', '#d4c4e0',
+  '#9dd4c4', '#f0c9a8', '#b8a8d4', '#e8a8c0', '#7eb8d4', '#d4b8a8',
+  '#a8d4bc', '#e0b8d4', '#b4c8e8', '#f5d4a8', '#c8a8e0', '#a8e0d4',
+]
 
 interface CategoryFormProps {
   category?: Category

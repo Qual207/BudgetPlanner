@@ -5,7 +5,7 @@ export default function Layout() {
   const { user, signOut } = useAuth()
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `px-3.5 py-2 rounded-[var(--radius-sm)] smooth ${
+    `text-sm px-3 py-1.5 rounded-[var(--radius-sm)] smooth ${
       isActive
         ? 'bg-[var(--color-pink-soft)] text-[var(--color-ink)] font-medium'
         : 'text-[var(--color-ink-muted)] hover:bg-[var(--color-blue-soft)]/50 hover:text-[var(--color-ink)]'
@@ -14,9 +14,9 @@ export default function Layout() {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="border-b border-[var(--color-border)] bg-[var(--color-surface)] backdrop-blur-xl sticky top-0 z-10 smooth">
-        <div className="max-w-4xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-5">
-            <NavLink to="/" end className="font-display font-semibold text-[var(--color-ink)] text-xl tracking-tight hover:opacity-80 smooth">
+        <div className="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-4">
+            <NavLink to="/" end className="font-display font-semibold text-[var(--color-ink)] text-base tracking-tight hover:opacity-80 smooth">
               Budget
             </NavLink>
             <nav className="flex flex-wrap items-center gap-0.5">
@@ -37,14 +37,14 @@ export default function Layout() {
               </NavLink>
             </nav>
           </div>
-          <div className="flex items-center gap-3">
-            <span className="text-sm text-[var(--color-ink-muted)] truncate max-w-[140px]" title={user?.email ?? ''}>
+          <div className="flex items-center gap-2 text-xs">
+            <span className="text-[var(--color-ink-muted)] truncate max-w-[120px]" title={user?.email ?? ''}>
               {user?.email}
             </span>
             <button
               type="button"
               onClick={() => signOut()}
-              className="px-3.5 py-2 text-sm rounded-[var(--radius-sm)] bg-[var(--color-pink-soft)] hover:bg-[var(--color-pink)]/40 text-[var(--color-ink)] smooth"
+              className="px-3 py-1.5 rounded-[var(--radius-sm)] bg-[var(--color-pink-soft)] hover:bg-[var(--color-pink)]/40 text-[var(--color-ink)] smooth"
             >
               Log out
             </button>
