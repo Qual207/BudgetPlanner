@@ -15,6 +15,7 @@ export default function ExpenseForm({ expense, defaultDate, onClose, onSaved }: 
   const [amount, setAmount] = useState(expense?.amount?.toString() ?? '')
   const [date, setDate] = useState(expense?.date ?? defaultDate ?? new Date().toISOString().slice(0, 10))
   const [categoryId, setCategoryId] = useState(expense?.category_id ?? '')
+  const [error, setError] = useState<string | null>(null)
   const { data: categories } = useCategories()
   const { addExpense, updateExpense } = useExpenseMutations()
 
@@ -26,18 +27,34 @@ export default function ExpenseForm({ expense, defaultDate, onClose, onSaved }: 
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
+    setError(null)
     const num = parseFloat(amount)
     if (Number.isNaN(num) || num <= 0 || !categoryId) return
-    if (expense) {
-      await updateExpense.mutateAsync({ id: expense.id, description, amount: num, date, category_id: categoryId })
-    } else {
-      await addExpense.mutateAsync({ description, amount: num, date, category_id: categoryId })
+    try {
+      if (expense?.id) {
+        await updateExpense.mutateAsync({
+          id: expense.id,
+          description: description.trim(),
+          amount: num,
+          date,
+          category_id: categoryId,
+        })
+      } else {
+        await addExpense.mutateAsync({ description: description.trim(), amount: num, date, category_id: categoryId })
+      }
+      onSaved()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to save expense')
     }
-    onSaved()
   }
 
   return (
     <form onSubmit={handleSubmit} className="rounded-[var(--radius-soft)] bg-[var(--color-surface)] border border-[var(--color-border)] p-4 shadow-[var(--shadow-soft)] space-y-3 backdrop-blur-sm animate-slide-up">
+      {error && (
+        <div className="rounded-[var(--radius-sm)] bg-[var(--color-pink-soft)]/60 text-[var(--color-ink)] px-3 py-2 text-sm">
+          {error}
+        </div>
+      )}
       <input
         type="text"
         value={description}

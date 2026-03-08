@@ -107,7 +107,13 @@ export function useExpenseMutations() {
 
   const updateExpense = useMutation({
     mutationFn: async ({ id, ...updates }: ExpenseUpdate & { id: string }) => {
-      const { error } = await supabase.from('expenses').update(updates).eq('id', id)
+      const payload: Record<string, unknown> = {}
+      if (updates.description !== undefined) payload.description = updates.description
+      if (updates.amount !== undefined) payload.amount = updates.amount
+      if (updates.date !== undefined) payload.date = updates.date
+      if (updates.category_id !== undefined) payload.category_id = updates.category_id
+      if (Object.keys(payload).length === 0) return
+      const { error } = await supabase.from('expenses').update(payload).eq('id', id)
       if (error) throw error
     },
     onSuccess: () => {
