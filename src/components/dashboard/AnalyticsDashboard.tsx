@@ -165,7 +165,7 @@ export default function AnalyticsDashboard({ month, year }: AnalyticsDashboardPr
 
       <div className="space-y-8">
         {/* Spending trajectory */}
-        <div>
+        <div className="animate-chart-present" style={{ opacity: 0 }}>
           <h3 className="text-sm font-medium text-[var(--color-ink-muted)] mb-3">Spending over time</h3>
           {trajectoryData.length === 0 ? (
             <div className="h-56 rounded-[var(--radius-sm)] bg-[var(--color-border)]/20 flex items-center justify-center text-[var(--color-ink-muted)] text-sm">
@@ -225,7 +225,7 @@ export default function AnalyticsDashboard({ month, year }: AnalyticsDashboardPr
         </div>
 
         {/* Category breakdown */}
-        <div>
+        <div className="animate-chart-present animate-chart-present-delay-1" style={{ opacity: 0 }}>
           <h3 className="text-sm font-medium text-[var(--color-ink-muted)] mb-3">By category</h3>
           {categoryData.length === 0 ? (
             <p className="text-sm text-[var(--color-ink-muted)] py-4">No categories in this period</p>
@@ -285,7 +285,7 @@ export default function AnalyticsDashboard({ month, year }: AnalyticsDashboardPr
 
         {/* Daily/monthly bars for extra clarity in dense view */}
         {trajectoryData.length > 0 && (
-          <div>
+          <div className="animate-chart-present animate-chart-present-delay-2" style={{ opacity: 0 }}>
             <h3 className="text-sm font-medium text-[var(--color-ink-muted)] mb-3">
               {viewMode === 'month' ? 'Daily spending' : 'Monthly totals'}
             </h3>

@@ -37,9 +37,15 @@
   --color-wood: var(--color-lavender);
 }
 
+/* Scroll target for analytics: land just below sticky header */
+#analytics-scroll-target {
+  scroll-margin-top: 5.5rem;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
+    scroll-behavior: smooth;
   }
   body {
     @apply antialiased;
@@ -92,10 +98,11 @@
   animation: slide-up var(--duration-normal) var(--ease-smooth) forwards;
 }
 
+/* Softer, longer entrance for analytics section */
 @keyframes analytics-in {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -104,8 +111,28 @@
 }
 
 .animate-analytics-in {
-  animation: analytics-in 0.5s var(--ease-smooth) forwards;
+  animation: analytics-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+/* Light staggered “present” animation for chart blocks */
+@keyframes chart-present {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-chart-present {
+  animation: chart-present 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-chart-present-delay-1 { animation-delay: 80ms; }
+.animate-chart-present-delay-2 { animation-delay: 160ms; }
+.animate-chart-present-delay-3 { animation-delay: 240ms; }
 
 /* Stagger children (add delay via inline or class) */
 .stagger-1 { animation-delay: 30ms; }

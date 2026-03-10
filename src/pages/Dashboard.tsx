@@ -44,7 +44,24 @@ export default function Dashboard() {
   const [draggedId, setDraggedId] = useState<SectionId | null>(null)
 
   const scrollToAnalytics = useCallback(() => {
-    analyticsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const el = analyticsRef.current
+    if (!el) return
+    const headerOffset = 72
+    const targetTop = el.getBoundingClientRect().top + window.scrollY - headerOffset
+    const startTop = window.scrollY
+    const distance = targetTop - startTop
+    const duration = 700
+    const startTime = performance.now()
+    const easeOutCubic = (t: number) => 1 - (1 - t) ** 3
+
+    function step(now: number) {
+      const elapsed = now - startTime
+      const progress = Math.min(elapsed / duration, 1)
+      const eased = easeOutCubic(progress)
+      window.scrollTo(0, startTop + distance * eased)
+      if (progress < 1) requestAnimationFrame(step)
+    }
+    requestAnimationFrame(step)
   }, [])
 
   const handleDragStart = useCallback((e: React.DragEvent, id: SectionId) => {
@@ -136,7 +153,7 @@ export default function Dashboard() {
         </button>
       </div>
 
-      <section ref={analyticsRef}>
+      <section ref={analyticsRef} id="analytics-scroll-target">
         <AnalyticsDashboard month={month} year={year} />
       </section>
     </div>
