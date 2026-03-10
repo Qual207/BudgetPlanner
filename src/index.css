@@ -92,6 +92,21 @@
   animation: slide-up var(--duration-normal) var(--ease-smooth) forwards;
 }
 
+@keyframes analytics-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-analytics-in {
+  animation: analytics-in 0.5s var(--ease-smooth) forwards;
+}
+
 /* Stagger children (add delay via inline or class) */
 .stagger-1 { animation-delay: 30ms; }
 .stagger-2 { animation-delay: 60ms; }

@@ -1,8 +1,9 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useRef } from 'react'
 import MonthYearPicker from '../components/dashboard/MonthYearPicker'
 import SummaryCard from '../components/dashboard/SummaryCard'
 import CategoryBreakdown from '../components/dashboard/CategoryBreakdown'
 import YearOverview from '../components/dashboard/YearOverview'
+import AnalyticsDashboard from '../components/dashboard/AnalyticsDashboard'
 
 const STORAGE_KEY = 'budget-planner-dashboard-order'
 const DEFAULT_ORDER = ['summary', 'breakdown', 'year'] as const
@@ -38,8 +39,13 @@ export default function Dashboard() {
   const [month, setMonth] = useState(now.getMonth() + 1)
   const [year, setYear] = useState(now.getFullYear())
   const [sectionOrder, setSectionOrder] = useState<SectionId[]>(loadOrder)
+  const analyticsRef = useRef<HTMLElement | null>(null)
 
   const [draggedId, setDraggedId] = useState<SectionId | null>(null)
+
+  const scrollToAnalytics = useCallback(() => {
+    analyticsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [])
 
   const handleDragStart = useCallback((e: React.DragEvent, id: SectionId) => {
     setDraggedId(id)
@@ -114,6 +120,25 @@ export default function Dashboard() {
     <div className="space-y-6 animate-fade-in">
       <MonthYearPicker month={month} year={year} onMonthChange={setMonth} onYearChange={setYear} />
       {sectionOrder.map(renderSection)}
+
+      <div className="pt-2 flex justify-center">
+        <button
+          type="button"
+          onClick={scrollToAnalytics}
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-[var(--radius-soft)] bg-[var(--color-blue-soft)] hover:bg-[var(--color-blue)]/60 text-[var(--color-ink)] font-medium smooth shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-card)]"
+          aria-label="Scroll to analytics dashboard"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M3 3v18h18" />
+            <path d="m19 9-5 5-4-4-3 3" />
+          </svg>
+          View analytics
+        </button>
+      </div>
+
+      <section ref={analyticsRef}>
+        <AnalyticsDashboard month={month} year={year} />
+      </section>
     </div>
   )
 }
