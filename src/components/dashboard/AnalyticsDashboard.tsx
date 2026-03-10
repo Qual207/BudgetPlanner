@@ -33,6 +33,12 @@ interface AnalyticsDashboardProps {
 
 type ViewMode = 'month' | 'year'
 
+/** Shared shape for area/bar charts so Recharts gets a consistent type */
+interface TrajectoryChartDatum {
+  label: string
+  amount: number
+}
+
 export default function AnalyticsDashboard({ month, year }: AnalyticsDashboardProps) {
   const [viewMode, setViewMode] = useState<ViewMode>('month')
 
@@ -100,8 +106,19 @@ export default function AnalyticsDashboard({ month, year }: AnalyticsDashboardPr
       .sort((a, b) => b.value - a.value)
   }, [expenses])
 
-  const trajectoryData = viewMode === 'month' ? dailyData : monthlyData
+  const trajectoryData: TrajectoryChartDatum[] = useMemo(
+    () =>
+      viewMode === 'month'
+        ? dailyData.map(({ label, amount }) => ({ label, amount }))
+        : monthlyData.map(({ label, amount }) => ({ label, amount })),
+    [viewMode, dailyData, monthlyData],
+  )
   const total = (expenses ?? []).reduce((s, e) => s + Number(e.amount), 0)
+
+  const tooltipValueFormatter = (value: unknown) =>
+    [`$${Number(typeof value === 'number' ? value : 0).toFixed(2)}`, 'Spent'] as [string, string]
+  const tooltipDollarFormatter = (value: unknown) =>
+    [`$${Number(typeof value === 'number' ? value : 0).toFixed(2)}`, ''] as [string, string]
 
   if (isLoading) {
     return (
@@ -202,7 +219,7 @@ export default function AnalyticsDashboard({ month, year }: AnalyticsDashboardPr
                       boxShadow: 'var(--shadow-soft)',
                     }}
                     labelStyle={{ color: 'var(--color-ink-muted)' }}
-                    formatter={(value: number) => [`$${Number(value).toFixed(2)}`, 'Spent']}
+                    formatter={tooltipValueFormatter}
                     labelFormatter={(_, payload) =>
                       payload?.[0]?.payload?.label
                         ? viewMode === 'month'
@@ -243,7 +260,7 @@ export default function AnalyticsDashboard({ month, year }: AnalyticsDashboardPr
                       innerRadius={52}
                       outerRadius={80}
                       paddingAngle={2}
-                      label={({ percent }) => `${(percent * 100).toFixed(0)}%`}
+                      label={({ percent }) => `${((percent ?? 0) * 100).toFixed(0)}%`}
                       labelLine={{ stroke: 'var(--color-ink-muted)' }}
                     >
                       {categoryData.map((entry, index) => (
@@ -257,7 +274,7 @@ export default function AnalyticsDashboard({ month, year }: AnalyticsDashboardPr
                         borderRadius: 'var(--radius-sm)',
                         boxShadow: 'var(--shadow-soft)',
                       }}
-                      formatter={(value: number) => [`$${Number(value).toFixed(2)}`, '']}
+                      formatter={tooltipDollarFormatter}
                     />
                   </PieChart>
                 </ResponsiveContainer>
@@ -312,7 +329,7 @@ export default function AnalyticsDashboard({ month, year }: AnalyticsDashboardPr
                       borderRadius: 'var(--radius-sm)',
                       boxShadow: 'var(--shadow-soft)',
                     }}
-                    formatter={(value: number) => [`$${Number(value).toFixed(2)}`, 'Spent']}
+                    formatter={tooltipValueFormatter}
                   />
                   <Bar dataKey="amount" fill="#a8c5e0" radius={[4, 4, 0, 0]} />
                 </BarChart>
