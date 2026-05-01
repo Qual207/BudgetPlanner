@@ -13,7 +13,8 @@ import {
   Pie,
   Cell,
 } from 'recharts'
-import { useExpensesForMonth, useExpensesForYear } from '../../hooks/useExpenses'
+import { useExpensesForMonth, useExpensesForYear, useExpensesForStatementPeriod, useExpensesForStatementYear } from '../../hooks/useExpenses'
+import { listDatesInclusive, closingPeriodForDate, statementPeriodShortLabel, getStatementPeriodBounds } from '../../lib/statementPeriod'
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -29,6 +30,8 @@ const CHART_COLORS = [
 interface AnalyticsDashboardProps {
   month: number
   year: number
+  /** Calendar month (1–31) vs statement closing month (period ends on the 20th). */
+  billingCycle?: 'calendar' | 'statement'
 }
 
 type ViewMode = 'month' | 'year'
@@ -39,45 +42,91 @@ interface TrajectoryChartDatum {
   amount: number
 }
 
-export default function AnalyticsDashboard({ month, year }: AnalyticsDashboardProps) {
+export default function AnalyticsDashboard({ month, year, billingCycle = 'calendar' }: AnalyticsDashboardProps) {
   const [viewMode, setViewMode] = useState<ViewMode>('month')
 
-  const { data: monthExpenses, isLoading: monthLoading } = useExpensesForMonth(month, year)
-  const { data: yearExpenses, isLoading: yearLoading } = useExpensesForYear(year)
+  const { data: calendarMonthExpenses, isLoading: calendarMonthLoading } = useExpensesForMonth(month, year, {
+    enabled: billingCycle === 'calendar',
+  })
+  const { data: calendarYearExpenses, isLoading: calendarYearLoading } = useExpensesForYear(year, {
+    enabled: billingCycle === 'calendar',
+  })
+  const { data: statementMonthExpenses, isLoading: statementMonthLoading } = useExpensesForStatementPeriod(month, year, {
+    enabled: billingCycle === 'statement',
+  })
+  const { data: statementYearExpenses, isLoading: statementYearLoading } = useExpensesForStatementYear(year, {
+    enabled: billingCycle === 'statement',
+  })
+
+  const monthExpenses = billingCycle === 'statement' ? statementMonthExpenses : calendarMonthExpenses
+  const yearExpenses = billingCycle === 'statement' ? statementYearExpenses : calendarYearExpenses
+  const monthLoading = billingCycle === 'statement' ? statementMonthLoading : calendarMonthLoading
+  const yearLoading = billingCycle === 'statement' ? statementYearLoading : calendarYearLoading
 
   const isLoading = viewMode === 'month' ? monthLoading : yearLoading
   const expenses = viewMode === 'month' ? monthExpenses : yearExpenses
 
-  // Daily trajectory for selected month
+  // Daily trajectory for selected calendar month or statement period
   const dailyData = useMemo(() => {
-    if (!monthExpenses?.length) return []
-    const daysInMonth = new Date(year, month, 0).getDate()
-    const byDay: Record<number, number> = {}
-    for (let d = 1; d <= daysInMonth; d++) byDay[d] = 0
-    monthExpenses.forEach((e) => {
-      const day = parseInt(e.date.slice(8, 10), 10)
-      byDay[day] = (byDay[day] ?? 0) + Number(e.amount)
+    if (billingCycle === 'calendar') {
+      if (!monthExpenses?.length) return []
+      const daysInMonth = new Date(year, month, 0).getDate()
+      const byDay: Record<number, number> = {}
+      for (let d = 1; d <= daysInMonth; d++) byDay[d] = 0
+      monthExpenses.forEach((e) => {
+        const day = parseInt(e.date.slice(8, 10), 10)
+        byDay[day] = (byDay[day] ?? 0) + Number(e.amount)
+      })
+      return Array.from({ length: daysInMonth }, (_, i) => i + 1).map((day) => ({
+        day,
+        label: `${day}`,
+        amount: byDay[day] ?? 0,
+        cumulative: 0,
+      })).map((row, i, arr) => {
+        const cumulative = arr.slice(0, i + 1).reduce((s, r) => s + r.amount, 0)
+        return { ...row, cumulative }
+      })
+    }
+
+    const { start: periodStart, end: periodEnd } = getStatementPeriodBounds(month, year)
+    const dates = listDatesInclusive(periodStart, periodEnd)
+
+    const byDate: Record<string, number> = {}
+    dates.forEach((d) => {
+      byDate[d] = 0
     })
-    return Array.from({ length: daysInMonth }, (_, i) => i + 1).map((day) => ({
-      day,
-      label: `${day}`,
-      amount: byDay[day] ?? 0,
-      cumulative: 0,
-    })).map((row, i, arr) => {
+    ;(monthExpenses ?? []).forEach((e) => {
+      if (byDate[e.date] !== undefined) byDate[e.date] += Number(e.amount)
+    })
+
+    return dates.map((dateStr, i) => {
+      const dm = parseInt(dateStr.slice(5, 7), 10)
+      const dd = parseInt(dateStr.slice(8, 10), 10)
+      const label = `${MONTH_NAMES[dm - 1]} ${dd}`
+      return { day: i + 1, label, amount: byDate[dateStr] ?? 0, cumulative: 0 }
+    }).map((row, i, arr) => {
       const cumulative = arr.slice(0, i + 1).reduce((s, r) => s + r.amount, 0)
       return { ...row, cumulative }
     })
-  }, [monthExpenses, month, year])
+  }, [monthExpenses, month, year, billingCycle])
 
-  // Monthly trajectory for year
+  // Monthly trajectory for calendar year, or totals by statement close month
   const monthlyData = useMemo(() => {
     if (!yearExpenses?.length) return []
     const byMonth: Record<number, number> = {}
     for (let m = 1; m <= 12; m++) byMonth[m] = 0
-    yearExpenses.forEach((e) => {
-      const m = parseInt(e.date.slice(5, 7), 10)
-      byMonth[m] = (byMonth[m] ?? 0) + Number(e.amount)
-    })
+    if (billingCycle === 'calendar') {
+      yearExpenses.forEach((e) => {
+        const m = parseInt(e.date.slice(5, 7), 10)
+        byMonth[m] = (byMonth[m] ?? 0) + Number(e.amount)
+      })
+    } else {
+      yearExpenses.forEach((e) => {
+        const c = closingPeriodForDate(e.date)
+        if (c.year !== year) return
+        byMonth[c.month] = (byMonth[c.month] ?? 0) + Number(e.amount)
+      })
+    }
     return Array.from({ length: 12 }, (_, i) => i + 1).map((m) => ({
       month: m,
       label: MONTH_NAMES[m - 1],
@@ -87,7 +136,7 @@ export default function AnalyticsDashboard({ month, year }: AnalyticsDashboardPr
       const cumulative = arr.slice(0, i + 1).reduce((s, r) => s + r.amount, 0)
       return { ...row, cumulative }
     })
-  }, [yearExpenses])
+  }, [yearExpenses, year, billingCycle])
 
   // Category breakdown for current view
   const categoryData = useMemo(() => {
@@ -156,7 +205,7 @@ export default function AnalyticsDashboard({ month, year }: AnalyticsDashboardPr
                 : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
             }`}
           >
-            This month
+            {billingCycle === 'statement' ? 'This statement' : 'This month'}
           </button>
           <button
             type="button"
@@ -176,8 +225,12 @@ export default function AnalyticsDashboard({ month, year }: AnalyticsDashboardPr
 
       <p className="text-sm text-[var(--color-ink-muted)] mb-6">
         {viewMode === 'month'
-          ? `${MONTH_NAMES[month - 1]} ${year} · $${total.toFixed(2)} total`
-          : `${year} · $${total.toFixed(2)} total`}
+          ? billingCycle === 'statement'
+            ? `${statementPeriodShortLabel(month, year)} · $${total.toFixed(2)} total`
+            : `${MONTH_NAMES[month - 1]} ${year} · $${total.toFixed(2)} total`
+          : billingCycle === 'statement'
+            ? `${year} · by statement close month · $${total.toFixed(2)} total`
+            : `${year} · $${total.toFixed(2)} total`}
       </p>
 
       <div className="space-y-8">
@@ -222,9 +275,9 @@ export default function AnalyticsDashboard({ month, year }: AnalyticsDashboardPr
                     formatter={tooltipValueFormatter}
                     labelFormatter={(_, payload) =>
                       payload?.[0]?.payload?.label
-                        ? viewMode === 'month'
+                        ? viewMode === 'month' && billingCycle === 'calendar'
                           ? `Day ${payload[0].payload.label}`
-                          : payload[0].payload.label
+                          : String(payload[0].payload.label)
                         : ''
                     }
                   />
@@ -304,7 +357,11 @@ export default function AnalyticsDashboard({ month, year }: AnalyticsDashboardPr
         {trajectoryData.length > 0 && (
           <div className="animate-chart-present animate-chart-present-delay-2" style={{ opacity: 0 }}>
             <h3 className="text-sm font-medium text-[var(--color-ink-muted)] mb-3">
-              {viewMode === 'month' ? 'Daily spending' : 'Monthly totals'}
+              {viewMode === 'month'
+                ? 'Daily spending'
+                : billingCycle === 'statement'
+                  ? 'Totals by closing month'
+                  : 'Monthly totals'}
             </h3>
             <div className="h-48">
               <ResponsiveContainer width="100%" height="100%">

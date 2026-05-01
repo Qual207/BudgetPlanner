@@ -32,6 +32,9 @@ export default function Layout() {
               <NavLink to="/calendar" className={navLinkClass}>
                 Calendar
               </NavLink>
+              <NavLink to="/statement" className={navLinkClass}>
+                Statement
+              </NavLink>
               <NavLink to="/settings" className={navLinkClass}>
                 Settings
               </NavLink>

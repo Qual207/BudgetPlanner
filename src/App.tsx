@@ -8,6 +8,7 @@ import Dashboard from './pages/Dashboard'
 import Expenses from './pages/Expenses'
 import Categories from './pages/Categories'
 import Calendar from './pages/Calendar'
+import Statement from './pages/Statement'
 import Settings from './pages/Settings'
 
 function App() {
@@ -37,6 +38,7 @@ function App() {
         <Route path="expenses" element={<Expenses />} />
         <Route path="categories" element={<Categories />} />
         <Route path="calendar" element={<Calendar />} />
+        <Route path="statement" element={<Statement />} />
         <Route path="settings" element={<Settings />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

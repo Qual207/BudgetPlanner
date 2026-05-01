@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
 import type { ExpenseInsert, ExpenseUpdate, ExpenseWithCategory } from '../lib/types'
+import { getStatementPeriodBounds, getStatementYearBounds } from '../lib/statementPeriod'
 
 function getMonthBounds(month: number, year: number) {
   const start = `${year}-${String(month).padStart(2, '0')}-01`
@@ -9,10 +10,12 @@ function getMonthBounds(month: number, year: number) {
   return { start, end }
 }
 
-export function useExpensesForMonth(month: number, year: number) {
+export function useExpensesForMonth(month: number, year: number, options?: { enabled?: boolean }) {
   const { start, end } = getMonthBounds(month, year)
+  const enabled = options?.enabled !== false
   return useQuery({
     queryKey: ['expenses', month, year],
+    enabled,
     queryFn: async (): Promise<ExpenseWithCategory[]> => {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) return []
@@ -62,10 +65,64 @@ function getYearBounds(year: number) {
   }
 }
 
-export function useExpensesForYear(year: number) {
+export function useExpensesForYear(year: number, options?: { enabled?: boolean }) {
   const { start, end } = getYearBounds(year)
+  const enabled = options?.enabled !== false
   return useQuery({
     queryKey: ['expenses', 'year', year],
+    enabled,
+    queryFn: async (): Promise<ExpenseWithCategory[]> => {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) return []
+      const { data, error } = await supabase
+        .from('expenses')
+        .select(`
+          *,
+          categories (*)
+        `)
+        .eq('user_id', user.id)
+        .gte('date', start)
+        .lte('date', end)
+        .order('date', { ascending: false })
+      if (error) throw error
+      return (data ?? []) as ExpenseWithCategory[]
+    },
+  })
+}
+
+/** Month/year = closing month/year (period ends on the 20th). */
+export function useExpensesForStatementPeriod(closingMonth: number, closingYear: number, options?: { enabled?: boolean }) {
+  const { start, end } = getStatementPeriodBounds(closingMonth, closingYear)
+  const enabled = options?.enabled !== false
+  return useQuery({
+    queryKey: ['expenses', 'statement', closingMonth, closingYear],
+    enabled,
+    queryFn: async (): Promise<ExpenseWithCategory[]> => {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) return []
+      const { data, error } = await supabase
+        .from('expenses')
+        .select(`
+          *,
+          categories (*)
+        `)
+        .eq('user_id', user.id)
+        .gte('date', start)
+        .lte('date', end)
+        .order('date', { ascending: false })
+      if (error) throw error
+      return (data ?? []) as ExpenseWithCategory[]
+    },
+  })
+}
+
+/** All expenses for statement periods that close in this calendar year. */
+export function useExpensesForStatementYear(year: number, options?: { enabled?: boolean }) {
+  const { start, end } = getStatementYearBounds(year)
+  const enabled = options?.enabled !== false
+  return useQuery({
+    queryKey: ['expenses', 'statement-year', year],
+    enabled,
     queryFn: async (): Promise<ExpenseWithCategory[]> => {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) return []
