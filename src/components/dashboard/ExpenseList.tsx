@@ -1,15 +1,40 @@
-import { useState } from 'react'
-import { useExpensesForMonth } from '../../hooks/useExpenses'
+import { useMemo, useState } from 'react'
+import { useExpensesForMonth, useExpensesForStatementPeriod } from '../../hooks/useExpenses'
+import { getStatementPeriodBounds } from '../../lib/statementPeriod'
 import ExpenseForm from '../expenses/ExpenseForm'
 import ExpenseItem from '../expenses/ExpenseItem'
 
 interface ExpenseListProps {
   month: number
   year: number
+  /** `statement` uses closing month/year (21st → next month 20th). */
+  billingCycle?: 'calendar' | 'statement'
+  /** List title; defaults to "Expenses". */
+  heading?: string
 }
 
-export default function ExpenseList({ month, year }: ExpenseListProps) {
-  const { data: expenses, isLoading } = useExpensesForMonth(month, year)
+function defaultDateInStatement(closingMonth: number, closingYear: number): string {
+  const { start, end } = getStatementPeriodBounds(closingMonth, closingYear)
+  const today = new Date().toISOString().slice(0, 10)
+  if (today >= start && today <= end) return today
+  return end
+}
+
+export default function ExpenseList({ month, year, billingCycle = 'calendar', heading = 'Expenses' }: ExpenseListProps) {
+  const { data: calendarExpenses, isLoading: calendarLoading } = useExpensesForMonth(month, year, {
+    enabled: billingCycle === 'calendar',
+  })
+  const { data: statementExpenses, isLoading: statementLoading } = useExpensesForStatementPeriod(month, year, {
+    enabled: billingCycle === 'statement',
+  })
+  const expenses = billingCycle === 'statement' ? statementExpenses : calendarExpenses
+  const isLoading = billingCycle === 'statement' ? statementLoading : calendarLoading
+
+  const defaultDateForNew = useMemo(
+    () => (billingCycle === 'statement' ? defaultDateInStatement(month, year) : new Date().toISOString().slice(0, 10)),
+    [billingCycle, month, year],
+  )
+
   const [editingId, setEditingId] = useState<string | null>(null)
   const [showAdd, setShowAdd] = useState(false)
 
@@ -26,7 +51,7 @@ export default function ExpenseList({ month, year }: ExpenseListProps) {
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-medium text-[var(--color-ink)]">Expenses</h2>
+        <h2 className="text-lg font-medium text-[var(--color-ink)]">{heading}</h2>
         <button
           type="button"
           onClick={() => setShowAdd(true)}
@@ -39,7 +64,7 @@ export default function ExpenseList({ month, year }: ExpenseListProps) {
       {showAdd && (
         <div className="animate-slide-up">
           <ExpenseForm
-            defaultDate={new Date().toISOString().slice(0, 10)}
+            defaultDate={defaultDateForNew}
             onClose={() => setShowAdd(false)}
             onSaved={() => setShowAdd(false)}
           />
@@ -48,7 +73,9 @@ export default function ExpenseList({ month, year }: ExpenseListProps) {
 
       {!expenses?.length ? (
         <div className="rounded-[var(--radius-soft)] bg-[var(--color-surface)] border border-[var(--color-border)] p-8 text-center text-[var(--color-ink-muted)] shadow-[var(--shadow-soft)] animate-fade-in backdrop-blur-sm">
-          No expenses this month. Add one above.
+          {billingCycle === 'statement'
+            ? 'No expenses in this statement period. Add one above.'
+            : 'No expenses this month. Add one above.'}
         </div>
       ) : (
         <ul className="space-y-2">

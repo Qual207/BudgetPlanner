@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import MonthYearPicker from '../components/dashboard/MonthYearPicker'
 import AnalyticsDashboard from '../components/dashboard/AnalyticsDashboard'
+import ExpenseList from '../components/dashboard/ExpenseList'
 import { getCurrentStatementClosing } from '../lib/statementPeriod'
 
 export default function Statement() {
@@ -18,6 +19,13 @@ export default function Statement() {
       </div>
       <MonthYearPicker month={month} year={year} onMonthChange={setMonth} onYearChange={setYear} />
       <AnalyticsDashboard month={month} year={year} billingCycle="statement" />
+
+      <div className="pt-6 border-t border-[var(--color-border)] space-y-4">
+        <p className="text-sm text-[var(--color-ink-muted)]">
+          All transactions for the selected statement (same date range as the charts). You can add, edit, or delete items here; new expenses default to a date inside this period.
+        </p>
+        <ExpenseList month={month} year={year} billingCycle="statement" heading="Expenses in this statement" />
+      </div>
     </div>
   )
 }
