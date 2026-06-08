@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useExpensesForMonth, useExpensesForStatementPeriod } from '../../hooks/useExpenses'
-import { getStatementPeriodBounds } from '../../lib/statementPeriod'
+import { formatYMD, getStatementPeriodBounds } from '../../lib/statementPeriod'
 import ExpenseForm from '../expenses/ExpenseForm'
 import ExpenseItem from '../expenses/ExpenseItem'
 
@@ -15,7 +15,7 @@ interface ExpenseListProps {
 
 function defaultDateInStatement(closingMonth: number, closingYear: number): string {
   const { start, end } = getStatementPeriodBounds(closingMonth, closingYear)
-  const today = new Date().toISOString().slice(0, 10)
+  const today = formatYMD(new Date())
   if (today >= start && today <= end) return today
   return end
 }
@@ -31,7 +31,7 @@ export default function ExpenseList({ month, year, billingCycle = 'calendar', he
   const isLoading = billingCycle === 'statement' ? statementLoading : calendarLoading
 
   const defaultDateForNew = useMemo(
-    () => (billingCycle === 'statement' ? defaultDateInStatement(month, year) : new Date().toISOString().slice(0, 10)),
+    () => (billingCycle === 'statement' ? defaultDateInStatement(month, year) : formatYMD(new Date())),
     [billingCycle, month, year],
   )
 

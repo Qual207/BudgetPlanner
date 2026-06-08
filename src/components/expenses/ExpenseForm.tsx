@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useCategories } from '../../hooks/useCategories'
 import { useExpenseMutations } from '../../hooks/useExpenses'
+import { formatYMD } from '../../lib/statementPeriod'
 import type { ExpenseWithCategory } from '../../lib/types'
 
 interface ExpenseFormProps {
@@ -13,7 +14,7 @@ interface ExpenseFormProps {
 export default function ExpenseForm({ expense, defaultDate, onClose, onSaved }: ExpenseFormProps) {
   const [description, setDescription] = useState(expense?.description ?? '')
   const [amount, setAmount] = useState(expense?.amount?.toString() ?? '')
-  const [date, setDate] = useState(expense?.date ?? defaultDate ?? new Date().toISOString().slice(0, 10))
+  const [date, setDate] = useState(expense?.date ?? defaultDate ?? formatYMD(new Date()))
   const [categoryId, setCategoryId] = useState(expense?.category_id ?? '')
   const [error, setError] = useState<string | null>(null)
   const { data: categories } = useCategories()
