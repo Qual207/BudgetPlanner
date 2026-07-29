@@ -1,6 +1,6 @@
 # Budget Planner
 
-A clean, lofi/kawaii-style budget planner to log and track expenses by category and month.
+A clean budget planner to log and track expenses by category and month.
 
 ## Features
 
