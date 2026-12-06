@@ -1,12 +1,12 @@
 # Budget Planner
 
-A clean, lofi/kawaii-style budget planner to log and track expenses by category and month.
+Clean, aesthetic budget planner to log and track expenses by category and month.
 
 ## Features
 
 - **Auth** – Sign up, log in, log out (Supabase Auth)
 - **Categories** – Add, edit, delete categories (e.g. Food, School) with optional color and icon
-- **Expenses** – Log expenses (description, amount, date, category); view by month/year; edit and delete
+- **Expenses** – Log expenses (description, amount, date, category); view by month/year (as well as by statement timeline); edit and delete
 - **Dashboard** – Month/year selector, total spent, breakdown by category, list of expenses
 - **Persistence** – Data stored in Supabase so you can log in from any device and continue
 
