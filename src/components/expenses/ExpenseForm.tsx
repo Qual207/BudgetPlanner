@@ -57,6 +57,16 @@ export default function ExpenseForm({ expense, defaultDate, onClose, onSaved }: 
         </div>
       )}
       <input
+        type="number"
+        step="0.01"
+        min="0"
+        value={amount}
+        onChange={(e) => setAmount(e.target.value)}
+        placeholder="Amount"
+        required
+        className="w-full px-3 py-2 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/90 text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]/40 smooth"
+      />
+      <input
         type="text"
         value={description}
         onChange={(e) => setDescription(e.target.value)}
@@ -65,16 +75,6 @@ export default function ExpenseForm({ expense, defaultDate, onClose, onSaved }: 
         className="w-full px-3 py-2 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/90 text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]/40 smooth"
       />
       <div className="flex flex-wrap gap-3">
-        <input
-          type="number"
-          step="0.01"
-          min="0"
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-          placeholder="Amount"
-          required
-          className="flex-1 min-w-[80px] px-3 py-2 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/90 text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--color-pink)]/40 smooth"
-        />
         <input
           type="date"
           value={date}
