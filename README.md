@@ -1,6 +1,6 @@
 # Budget Planner
 
-Clean, aesthetic budget planner to log and track expenses by category and month.
+My own clean budget planner to log and track expenses by category and month.
 
 ## Features
 
